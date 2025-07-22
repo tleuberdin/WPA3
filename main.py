@@ -103,6 +103,8 @@ def is_valid_mac(mac):
 
 def parse_station_count(bssid, monitor_if, channel, capture_time=5, prefix="/tmp/airodump-stations", baseline=None):
     import csv
+import utils.transport
+import utils.session
     os.system(f"sudo rm -f {prefix}-01.csv {prefix}-01.kismet* {prefix}-01.log.csv")
     cmd = (
         f"sudo airodump-ng --bssid {bssid} --channel {channel} "
